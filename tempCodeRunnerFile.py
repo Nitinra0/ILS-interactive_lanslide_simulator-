@@ -1,0 +1,1 @@
+ weight=session.get('weight_invest', 0.5),

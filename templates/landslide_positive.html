@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-1">
+                <embed height="50" width="50" src="/static/23.png">
+            </div>
+            <div class="col-md-11">
+                <div class="navbar-header">
+                    <a class="navbar-brand">Interactive Landslide Simulator</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav><br><br><br>
+
+<div class="container-fluid">
+    <div class="jumbotron alert-danger">
+        <h1 class="text-center">⚠️ LANDSLIDE OCCURRED!</h1>
+        <h3 class="text-center">Month {{ day }}</h3>
+        
+        <div class="well">
+            <h4>Outcomes:</h4>
+            {% if damage_property %}
+            <div class="alert alert-warning">
+                <strong>Property Damage:</strong> Your property was damaged by the landslide.
+            </div>
+            {% endif %}
+            
+            {% if damage_fatality %}
+            <div class="alert alert-danger">
+                <strong>Fatality:</strong> There was a fatality due to the landslide.
+            </div>
+            {% endif %}
+            
+            {% if damage_injury %}
+            <div class="alert alert-warning">
+                <strong>Injury:</strong> There was an injury due to the landslide.
+            </div>
+            {% endif %}
+            
+            <p class="text-center lead">
+                Total losses this month: <strong>EC {{ "%.2f"|format(damage) }}</strong>
+            </p>
+
+            {% if event_image %}
+            <div class="text-center" style="margin-top: 20px;">
+                <img src="{{ url_for('static', filename=event_image) }}" class="img-responsive img-thumbnail" alt="Landslide outcome image">
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="text-center">
+            <a href="/game.php" class="btn btn-primary btn-lg">Continue to Next Month</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

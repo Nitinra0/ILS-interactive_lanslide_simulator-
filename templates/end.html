@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-1">
+                <embed height="50" width="50" src="/static/23.png">
+            </div>
+            <div class="col-md-11">
+                <div class="navbar-header">
+                    <a class="navbar-brand">Interactive Landslide Simulator</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav><br><br><br>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="jumbotron">
+                <h1>Congrats!</h1>
+                <h3>You have completed the game successfully.</h3>
+                <br>
+                
+                <p class="lead">
+                    Thank you for your participation. Please enter the following ID on the survey platform:
+                    <br><br>
+                    <strong>nurav-{{ session_id }}</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="well">
+                <h3 class="text-center">Final Game Parameters</h3>
+                <table class="table table-hover table-condensed">
+                    <tr class="info">
+                        <th>Final Monthly Income</th>
+                        <th>EC {{ "%.2f"|format(final_income) }}</th>
+                    </tr>
+                    <tr class="info">
+                        <th>Total Income Not Invested</th>
+                        <th>EC {{ "%.2f"|format(total_income_not_invested) }}</th>
+                    </tr>
+                    <tr class="info">
+                        <th>Final Property Wealth</th>
+                        <th>EC {{ "%.2f"|format(property_wealth) }}</th>
+                    </tr>
+                    <tr class="success">
+                        <th><strong>Final Total Wealth</strong></th>
+                        <th><strong>EC {{ "%.2f"|format(final_money) }}</strong></th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

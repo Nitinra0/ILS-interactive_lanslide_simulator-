@@ -1,0 +1,728 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <!--    messages-->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="jumbotron">
+
+
+                <div class="row">
+                    <!-- INVESTMENT FORM -->
+
+
+
+                    <form role="form" id="form2" name="form2" method="post" 
+                    onsubmit='return valthisform()'
+                    action="{{ url_for('process') }}?decision=true">
+              
+                  <input type="checkbox" onclick="javascript:yesnoCheck();" 
+                         name="yesno" id="yesCheck">
+                  
+                  Yes, I would like to enroll into some insurance plans for the next month for adapting against landslides.
+                  <br>
+                  <strong>हाँ, मैं अगले महीने के लिए भूस्खलन से बचाव हेतु बीमा योजनाओं में शामिल होना चाहता/चाहती हूँ।</strong>
+                  <br><br>
+              
+                  <div class="form-group">
+                      <div class="container2" id="ifYesPlan" style="visibility:hidden">
+              
+                          <input type="checkbox" onclick="javascript:Check1();" 
+                                 name="chk1" id="Checkbox1">
+                          
+                          Yes, I would like to enroll into a health insurance plan for the next month (1173 EC/month).
+                          <br>
+                          <strong>हाँ, मैं अगले महीने के लिए स्वास्थ्य बीमा योजना में शामिल होना चाहता/चाहती हूँ (1173 EC/माह)।</strong>
+                          <br><br>
+              
+                          <input type="checkbox" onclick="javascript:Check2();" 
+                                 name="chk2" id="Checkbox2">
+                          
+                          Yes, I would like to enroll into a life insurance plan for the next month (488 EC/month).
+                          <br>
+                          <strong>हाँ, मैं अगले महीने के लिए जीवन बीमा योजना में शामिल होना चाहता/चाहती हूँ (488 EC/माह)।</strong>
+                          <br><br>
+              
+                          <input type="checkbox" onclick="javascript:Check3();" 
+                                 name="chk3" id="Checkbox3">
+                          
+                          Yes, I would like to enroll into a property insurance plan for the next month (1884 EC/month).
+                          <br>
+                          <strong>हाँ, मैं अगले महीने के लिए संपत्ति बीमा योजना में शामिल होना चाहता/चाहती हूँ (1884 EC/माह)।</strong>
+                          <br><br>
+              
+                      </div>
+                  </div>
+              </form>
+
+              <form role="form" id="form2" name="form2" method="post" 
+              onsubmit='return valthisform()'
+              action="{{ url_for('process') }}?decision=true">
+        
+            <input type="hidden" name="checkOne" id="checkOne" value="0" />
+            <input type="hidden" name="checkTwo" id="checkTwo" value="0" />
+            <input type="hidden" name="checkThree" id="checkThree" value="0" />
+        
+            <!-- Main Checkbox -->
+            <input type="checkbox" onclick="javascript:yesnoCheck();" 
+                   name="yesno" id="noCheck">
+        
+            Yes, I would like to decide the investment for mitigating landslides myself for the next month.
+            <br>
+            <strong>हाँ, मैं अगले महीने के लिए भूस्खलन शमन हेतु निवेश स्वयं तय करना चाहता/चाहती हूँ।</strong>
+        
+            <div class="form-group">
+                <div class="container1" id="ifNoPlan" style="visibility:hidden">
+        
+                    <label>
+                        <h3>
+                            Your investment for landslide mitigation for month {{ day }} (between 0.0 and {{ income }}):
+                            <br>
+                            <span style="color:gray;">
+                                माह {{ day }} के लिए भूस्खलन शमन हेतु आपका निवेश (0.0 से {{ income }} के बीच):
+                            </span>
+                        </h3>
+                    </label>
+        
+                </div>
+        
+                <!-- Retaining Walls -->
+                <label>
+                    Retaining Walls & Slope Reinforcement
+                    <br>
+                    <span style="color:gray;">रिटेनिंग वॉल्स एवं ढलान सुदृढ़ीकरण</span>
+                </label><br>
+                <input type="number" class="form-control-retaining_walls amount" 
+                       id="invest-retaining_walls" name="invest-retaining_walls"
+                       step="0.1" min="0.0" value="0" max="{{ income }}" required>
+                <span style="color:gray;">कोई निवेश नहीं करने के लिए 0.0 दर्ज करें</span><br><br>
+        
+                <!-- Drainage -->
+                <label>
+                    Drainage Systems & Surface Water Management
+                    <br>
+                    <span style="color:gray;">निकासी प्रणाली एवं सतही जल प्रबंधन</span>
+                </label><br>
+                <input type="number" class="form-control-drainage_systems amount"
+                       id="invest-drainage_systems" name="invest-drainage_systems"
+                       step="0.1" min="0.0" value="0" max="{{ income }}" required>
+                <span style="color:gray;">कोई निवेश नहीं करने के लिए 0.0 दर्ज करें</span><br><br>
+        
+                <!-- Land Use -->
+                <label>
+                    Land-Use Planning & Structural Modifications
+                    <br>
+                    <span style="color:gray;">भूमि उपयोग योजना एवं संरचनात्मक संशोधन</span>
+                </label><br>
+                <input type="number" class="form-control-land_use_planning amount"
+                       id="invest-land_use_planning" name="invest-land_use_planning"
+                       step="0.1" min="0.0" value="0" max="{{ income }}" required>
+                <span style="color:gray;">कोई निवेश नहीं करने के लिए 0.0 दर्ज करें</span><br><br>
+        
+                <!-- IKS Section -->
+                <h3>
+                    Traditional IKS-Based Mitigation Strategies
+                    <br>
+                    <span style="color:gray;">पारंपरिक IKS आधारित शमन रणनीतियाँ</span>
+                </h3>
+        
+                <!-- Soil -->
+                <label>
+                    Soil Classification & Herbal Binding Methods
+                    <br>
+                    <span style="color:gray;">मृदा वर्गीकरण एवं हर्बल बाइंडिंग विधियाँ</span>
+                </label><br>
+                <input type="number" class="form-control-soil_classification amount"
+                       id="invest-soil_classification" name="invest-soil_classification"
+                       step="0.1" min="0.0" value="0" max="{{ income }}" required>
+                <span style="color:gray;">कोई निवेश नहीं करने के लिए 0.0 दर्ज करें</span><br><br>
+        
+                <!-- Tree -->
+                <label>
+                    Tree Planting for Slope Stability
+                    <br>
+                    <span style="color:gray;">ढलान स्थिरता हेतु वृक्षारोपण</span>
+                </label><br>
+                <input type="number" class="form-control-tree_planting amount"
+                       id="invest-tree_planting" name="invest-tree_planting"
+                       step="0.1" min="0.0" value="0" max="{{ income }}" required>
+                <span style="color:gray;">कोई निवेश नहीं करने के लिए 0.0 दर्ज करें</span><br><br>
+        
+                <!-- Water -->
+                <label>
+                    Groundwater & Rainwater Management
+                    <br>
+                    <span style="color:gray;">भूजल एवं वर्षा जल प्रबंधन</span>
+                </label><br>
+                <input type="number" class="form-control-water_management amount"
+                       id="invest-water_management" name="invest-water_management"
+                       step="0.1" min="0.0" value="0" max="{{ income }}" required>
+                <span style="color:gray;">कोई निवेश नहीं करने के लिए 0.0 दर्ज करें</span><br><br>
+        
+                <!-- Total -->
+                <h3>
+                    Total Investment
+                    <br>
+                    <span style="color:gray;">कुल निवेश</span>
+                </h3>
+                <input type="number" class="form-control" id="invest" name="invest"
+                       step="0.1" min="0.0" value="0"
+                       oninput="this.value = totalInvestment();"
+                       max="{{ income }}" required>
+        
+            </div>
+        
+            <!-- Submit -->
+            <div class="form-group">
+                <input type="submit" value="Submit / सबमिट करें" class="btn btn-md btn-primary">
+            </div>
+        
+        </form>
+                    
+
+                    <!-- Modal -->
+                    <div id="myModal" class="modal fade" role="dialog">
+                        <div class="modal-dialog">
+
+                            <!-- Modal content-->
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    <h4 class="modal-title">Help</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <p>On the right hand side, the table indicates values of various game parameters.
+                                    </p>
+                                    <p>Below this panel there are 3 graphs indicating the probability of landslide, your
+                                        income and property wealth as you play.</p>
+                                    <p>Please enter your investment value in the text box above.</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div><!--MODAL END -->
+
+                </div>
+            </div>
+        </div>
+        <!-- Game Parameters -->
+        <div class="col-md-4">
+            <div class="well">
+                <h4 class="text-center">Game Parameters</h4>
+                <table class="table table-hover table-condensed">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="info">
+                            <th>Day</th>
+                            <th>{{ day }}</th>
+                        </tr>
+                        <tr class="info">
+                            <th>Income available for investment today (M)</th>
+                            <th>{{ income }}</th>
+                        </tr>
+                        <!--          <tr class="info">
+                        <th>Yesterday's investment (Y)</th>
+                        <th><?php// if($_SESSION['day'] == 1) {echo '-';} //else //{echo round($_SESSION['invest'],1)//;} ?></th>
+</tr>-->
+                        <!--<tr class="info">
+                        <th>Remaining income (M - Y)</th>
+                        <th></th>
+</tr>
+-->
+                        <tr class="info">
+                            <th>Total income not invested in landslides (NTM)</th>
+                            <th>{{ income_not_invested }}</th>
+                        </tr>
+                        <tr class="info">
+                            <th>Property wealth (PW)</th>
+                            <th>{{ property_wealth }}</th>
+                        </tr>
+
+                        <!-- <tr  class="info">
+                        <th>Property damage (PD)</th>
+                        <th></th>
+</tr>-->
+                        <tr class="info">
+                            <th>Total damage due to landslides (TD)</th>
+                            <th>{{ total_damage }}</th>
+                        </tr>
+                        <tr class="info">
+                            <th>Total wealth (NTM + PW - TD)</th>
+                            <th>{{ total_wealth }}</th>
+                        </tr>
+
+                        <tr class="info">
+                            <th>Probability of landslide due to human (investment) factor (P(I))</th>
+                            <th>{{ p_i }}</th>
+                        </tr>
+                        <tr class="info">
+                            <th>Probability of landslide due to environmental factors (P(E))</th>
+                            <th>{{ p_e }}</th>
+                        </tr>
+
+                        <tr class="info">
+                            <th>Probability weight (W)</th>
+                            <th>{{ weight }}</th>
+                        </tr>
+
+                        <tr class="info">
+                            <th>Total probability of landslide (W*P(I)+(1-W)*P(E))</th>
+                            <th>{{ total_probability }}</th>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-4">
+
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-4">
+            <canvas id="probability" width="500px" height="500px"></canvas>
+        </div>
+        <div class="col-sm-4">
+            <canvas id="invested" width="500px" height="500px"></canvas>
+        </div>
+        <div class="col-sm-4">
+            <canvas id="propWealth" width="500px" height="500px"></canvas>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER without any links -->
+<hr>
+<div class="container text-center">
+    <div class="row">
+        <div class="col-lg-12">
+            <ul class="nav nav-pills nav-justified">
+                <li>©  IIT Mandi</li>
+                <li>Credits: Nitin Rao, Ankush and Varun Dutt</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<hr>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    function yesnoCheck() {
+        if (document.getElementById('yesCheck').checked) {
+            document.getElementById('ifYesPlan').style.visibility = 'visible';
+            // document.getElementById('ifNoPlan').style.visibility = 'hidden';
+            // document.getElementById('mitigationOptions').style.visibility = 'hidden';
+            document.getElementById('invest').value = 0;
+        }
+        if (document.getElementById('noCheck').checked) {
+            // document.getElementById('ifYesPlan').style.visibility = 'hidden';
+            document.getElementById('ifNoPlan').style.visibility = 'visible';
+            document.getElementById('mitigationOptions').style.visibility = 'visible';
+            document.getElementById('invest').value = "";
+        }
+    }
+
+    function Check1() {
+        if (document.getElementById('Checkbox1').checked) {
+            document.getElementById('checkOne').value = 1173;
+        }
+        else {
+            document.getElementById('checkOne').value = 0;
+        }
+    }
+
+    function Check2() {
+        if (document.getElementById('Checkbox2').checked) {
+            document.getElementById('checkTwo').value = 488;
+        }
+        else {
+            document.getElementById('checkTwo').value = 0;
+        }
+    }
+
+
+    function Check3() {
+        if (document.getElementById('Checkbox3').checked) {
+            document.getElementById('checkThree').value = 1884;
+        }
+        else {
+            document.getElementById('checkThree').value = 0;
+        }
+    }
+    function valthisform() {
+        var chkd = document.form2.Checkbox1.checked || document.form2.Checkbox2.checked || document.form2.Checkbox3.checked || document.getElementById('noCheck').checked
+
+
+        // if (document.getElementById('noCheck').checked)
+        // {
+        //     document.getElementById('checkOne').value = 0;
+        //     document.getElementById('checkTwo').value = 0;
+        //     document.getElementById('checkThree').value = 0;
+        //     document.getElementById('Checkbox1').checked = false;
+        //     document.getElementById('Checkbox2').checked = false;
+        //     document.getElementById('Checkbox3').checked = false;
+        // }
+
+
+
+        var sumInsured = parseFloat(document.getElementById('checkOne').value) + parseFloat(document.getElementById('checkTwo').value) + parseFloat(document.getElementById('checkThree').value);
+        //alert (sumInsured);
+
+        var incomeAvailable = {{ income | tojson
+    }};
+    //alert (incomeAvailable);    
+
+    if (sumInsured > incomeAvailable) {
+        alert("Income available with you is less than the amount required for insurance");
+        return false;
+    }
+
+    if (chkd == true) {
+        return true;
+    } else {
+        alert("Please choose an option or fill-in a value");
+        return false;
+    }
+
+                        }
+    function totalInvestment() {
+        var invest = parseFloat(document.getElementById('invest-retaining-walls').value) + parseFloat(document.getElementById('invest-drainage_systems').value) + parseFloat(document.getElementById('invest-land_use_planning').value) + parseFloat(document.getElementById('invest-soil_classification').value) + parseFloat(document.getElementById('invest-tree_planting').value) + parseFloat(document.getElementById('invest-water_management').value);
+        var insurance = parseFloat(document.getElementById('checkOne').value) + parseFloat(document.getElementById('checkTwo').value) + parseFloat(document.getElementById('checkThree').value);
+        // document.getElementById('invest').value = invest + insurance;
+        return invest + insurance;
+
+    }
+
+
+    const inputs = document.querySelectorAll(".amount");
+    const totalDisplay = document.getElementById("invest");
+
+    function calculateTotal() {
+        let sum = 0;
+
+        inputs.forEach(input => {
+            sum += Number(input.value) || 0;
+        });
+
+        totalDisplay.value = sum;
+    }
+
+    inputs.forEach(input => {
+        input.addEventListener("input", calculateTotal);
+    });
+</script>
+<script>
+    function check() {
+        var invest = document.getElementById('invest').value;
+        if (invest === '' || invest < 0) {
+            alert('Please enter a valid investment amount (0.0 or greater)');
+            return false;
+        }
+        return true;
+    }
+
+    const prob = document.getElementById('probability');
+    const days = {{ days | tojson}};
+    const probabilities = {{ probabilities | tojson}};
+
+    new Chart(prob, {
+        type: 'line',   // bar, line, pie, doughnut
+        data: {
+            labels: days,
+            datasets: [{
+                label: 'Total Probability of Landslide',
+                data: probabilities,
+                borderWidth: 2,
+                borderColor: 'rgba(255, 99, 132, 1)',
+                backgroundColor: 'rgba(255, 99, 132, 0.2)'
+
+            }]
+        }
+    });
+
+    const inv = document.getElementById('invested');
+    const income_not_invested_history = {{ income_not_invested_history | tojson}};
+    const ni = {{ income_not_invested | tojson}};
+
+    new Chart(inv, {
+        type: 'line',   // bar, line, pie, doughnut
+        data: {
+            labels: days,
+            datasets: [{
+                label: 'Total Income not invested in landslides',
+                data: income_not_invested_history,
+                borderWidth: 2,
+                borderColor: 'rgba(54, 162, 235, 1)',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)'
+            }]
+        }
+    });
+
+    const propw = document.getElementById('propWealth');
+    const property_wealth_history = {{ property_wealth_history | tojson}};
+
+    new Chart(propw, {
+        type: 'line',   // bar, line, pie, doughnut
+        data: {
+            labels: days,
+            datasets: [{
+                label: 'Property Wealth',
+                data: property_wealth_history,
+                borderWidth: 2,
+                borderColor: 'rgba(75, 192, 192, 1)',
+                backgroundColor: 'rgba(75, 192, 192, 0.2)'
+            }]
+        }
+    });
+</script>
+
+
+{% endblock %}
+<div>
+
+    <!-- BODY -->
+    <br>
+    <div class="container-fluid">
+        <!--    messages-->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="jumbotron">
+                    <div class="row">
+                        <!-- day wise message -->
+                        <!-- probability wise messages -->
+                    </div>
+
+                    <div class="row">
+                        <!-- INVESTMENT FORM -->
+                        <form role="form" id="form2" name="form2" method="post" onsubmit="return check()"
+                            action="{{ url_for('process') }}?decision=true">
+                            <div class="form-group">
+                                <div class="container1">
+                                    <label>
+                                        <h3>Your Investment for landslides for day {{ day }} (between 0.0 and {{
+                                            income
+                                            }}):</h3>
+                                    </label>
+                                    <input type="number" class="form-control" id="invest" name="invest" step="0.1"
+                                        min="0.0" max="{{ income }}" required=""> For no investment, please enter 0.0
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Invest" class="btn btn-md btn-primary">
+                                <!--HELP MODAL BUTTON -->
+                                <button type="button" class="btn btn-info btn-md" data-toggle="modal"
+                                    data-target="#myModal">Help</button>
+                            </div>
+                        </form>
+                        <!-- Modal -->
+                        <div id="myModal" class="modal fade" role="dialog">
+                            <div class="modal-dialog">
+
+                                <!-- Modal content-->
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">×</button>
+                                        <h4 class="modal-title">Help</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>On the right hand side, the table indicates values of various game
+                                            parameters.</p>
+                                        <p>Below this panel there are 3 graphs indicating the probability of landslide,
+                                            your income and property wealth as you play.</p>
+                                        <p>Please enter your investment value in the text box above.</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-default"
+                                            data-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div><!--MODAL END -->
+                    </div>
+                </div>
+            </div>
+            <!-- Game Parameters -->
+            <div class="col-md-4">
+                <div class="well">
+                    <h4 class="text-center">Game Parameters</h4>
+                    <table class="table table-hover table-condensed">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="info">
+                                <th>Day</th>
+                                <th>{{ day }}</th>
+                            </tr>
+                            <tr class="info">
+                                <th>Income available for investment today (M)</th>
+                                <th>{{ income }}</th>
+                            </tr>
+                            <!--          <tr class="info">
+                                        <th>Yesterday's investment (Y)</th>
+                                        <th><?php// if($_SESSION['day'] == 1) {echo '-';} //else //{echo round($_SESSION['invest'],1)//;} ?></th>
+                                    </tr>-->
+                            <!--<tr class="info">
+                                        <th>Remaining income (M - Y)</th>
+                                        <th></th>
+                                    </tr>
+-->
+                            <tr class="info">
+                                <th>Total income not invested in landslides (NTM)</th>
+                                <th>{{ income_not_invested }}</th>
+                            </tr>
+                            <tr class="info">
+                                <th>Property wealth (PW)</th>
+                                <th>{{ property_wealth }}</th>
+                            </tr>
+
+                            <!-- <tr class="info">
+                                        <th>Property damage (PD)</th>
+                                        <th></th>
+                                    </tr>-->
+                            <tr class="info">
+                                <th>Total damage due to landslides (TD)</th>
+                                <th>{{ total_damage }}</th>
+                            </tr>
+                            <tr class="info">
+                                <th>Total wealth (NTM + PW - TD)</th>
+                                <th>{{ total_wealth }}</th>
+                            </tr>
+
+                            <tr class="info">
+                                <th>Probability of landslide due to human (investment) factor (P(I))</th>
+                                <th>{{ p_i }}</th>
+                            </tr>
+                            <tr class="info">
+                                <th>Probability of landslide due to environmental factors (P(E))</th>
+                                <th>{{ p_e }}</th>
+                            </tr>
+
+                            <tr class="info">
+                                <th>Probability weight (W)</th>
+                                <th>{{ weight }}</th>
+                            </tr>
+
+                            <tr class="info">
+                                <th>Total probability of landslide (W*P(I)+(1-W)*P(E))</th>
+                                <th>{{ total_probability }}</th>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <canvas id="probability" width="100%" height="400px"></canvas>
+            </div>
+            <div class="col-sm-4">
+                <canvas id="invested" width="100%" height="400px"></canvas>
+            </div>
+            <div class="col-sm-4">
+                <canvas id="propWealth" width="100%" height="400px"></canvas>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER without any links -->
+    <hr>
+    <div class="container text-center">
+        <div class="row">
+            <div class="col-lg-12">
+                <ul class="nav nav-pills nav-justified">
+                    <li>©  IIT Mandi</li>
+                    <li>Credits: Nitin Rao, Ankush and Varun Dutt</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <hr>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function check() {
+            var invest = document.getElementById('invest').value;
+            if (invest === '' || invest < 0) {
+                alert('Please enter a valid investment amount (0.0 or greater)');
+                return false;
+            }
+            return true;
+        }
+
+        const prob = document.getElementById('probability');
+        const days = {{ days | tojson}};
+        const probabilities = {{ probabilities | tojson}};
+
+        new Chart(prob, {
+            type: 'line',   // bar, line, pie, doughnut
+            data: {
+                labels: days,
+                datasets: [{
+                    label: 'Total Probability of Landslide',
+                    data: probabilities,
+                    borderWidth: 1
+                }]
+            }
+        });
+
+        const inv = document.getElementById('invested');
+        const income_not_invested_history = {{ income_not_invested_history | tojson}};
+
+        new Chart(inv, {
+            type: 'line',   // bar, line, pie, doughnut
+            data: {
+                labels: days,
+                datasets: [{
+                    label: 'Total Income not invested in landslides',
+                    data: income_not_invested_history,
+                    borderWidth: 1
+                }]
+            }
+        });
+
+        const propw = document.getElementById('propWealth');
+        const property_wealth_history = {{ property_wealth_history | tojson}};
+
+        new Chart(propw, {
+            type: 'line',   // bar, line, pie, doughnut
+            data: {
+                labels: days,
+                datasets: [{
+                    label: 'Property Wealth',
+                    data: property_wealth_history,
+                    borderWidth: 1
+                }]
+            }
+        });
+    </script>
+
+</div>

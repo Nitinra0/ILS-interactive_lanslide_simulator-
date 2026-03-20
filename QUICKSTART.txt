@@ -1,0 +1,204 @@
+FLASK CONVERSION COMPLETE ✓
+===========================
+
+This folder now contains a complete Python/Flask version of the Interactive Landslide Simulator.
+
+QUICK START
+===========
+
+Option 1: Windows Users
+-----------------------
+1. Double-click: start.bat
+2. Wait for "Flask app is running!"
+3. Open browser: http://localhost:5000
+
+Option 2: Mac/Linux Users
+-------------------------
+1. Open terminal in this folder
+2. Run: chmod +x start.sh && ./start.sh
+3. Open browser: http://localhost:5000
+
+Option 3: Manual Setup
+----------------------
+1. Install Python 3.8+ (https://www.python.org/)
+2. Open terminal/command prompt in this folder
+3. Run:
+   - pip install -r requirements.txt
+   - python init_db.py
+   - python app.py
+4. Open browser: http://localhost:5000
+
+FILES OVERVIEW
+==============
+
+Core Application:
+- app.py              Main Flask application with all routes
+- models.py           Database models (SQLAlchemy ORM)
+- config.py           Configuration settings
+- init_db.py          Database initialization script
+
+Documentation:
+- README.md           Complete setup and usage guide
+- CONVERSION_GUIDE.md Technical details of PHP→Python conversion
+- SETUP.md           Installation instructions
+
+Scripts:
+- start.bat          Automated setup for Windows
+- start.sh           Automated setup for Mac/Linux
+- requirements.txt   Python package dependencies
+
+Templates (Web Pages):
+- templates/base.html              Base template (extends to all pages)
+- templates/index.html             Home page
+- templates/consent.html           Consent form
+- templates/demographic.html       Demographic data collection
+- templates/instruction.html       Game instructions
+- templates/game.html              Main game interface
+- templates/landslide_positive.html Landslide occurred outcome
+- templates/landslide_negative.html No landslide outcome
+- templates/end.html               Game completion summary
+- templates/contact.html           Contact page
+- templates/error.html             Error page template
+
+WHAT'S INCLUDED
+===============
+
+✓ All original PHP functionality converted to Python
+✓ Full database schema with SQLAlchemy models
+✓ Session management for user tracking
+✓ Game logic with probability calculations
+✓ Form handling and validation
+✓ Database persistence
+✓ Responsive Bootstrap UI
+✓ Clean error handling
+✓ Production-ready configuration
+
+KEY IMPROVEMENTS OVER PHP
+==========================
+
+1. Type Safety
+   - Python provides better type checking
+   - Fewer runtime errors
+
+2. Security
+   - ORM prevents SQL injection automatically
+   - Built-in CSRF protection available
+   - Better input validation
+
+3. Maintainability
+   - Separated concerns (models, routes, templates)
+   - Cleaner, more readable code
+   - Easier to test and debug
+
+4. Performance
+   - SQLAlchemy with connection pooling
+   - Efficient database queries
+   - Built-in caching support
+
+5. Scalability
+   - Easy to add new features
+   - Multiple deployment options
+   - Integration with popular extensions
+
+DATABASE CONNECTION
+===================
+
+The app connects to the same MySQL database as the original PHP version:
+- Database: linearbenevelant
+- User: root
+- Password: (empty by default)
+
+To change credentials, edit config.py:
+SQLALCHEMY_DATABASE_URI = 'mysql+pymysql://username:password@localhost/linearbenevelant'
+
+ROUTES (URL PATHS)
+==================
+
+/ or /index.php           → Home page
+/index2.php               → Alternative home
+/consent.php              → Consent form
+/connect.php              → Database connection test
+/demographic.php          → Demographic info form
+/instruction.php          → Game instructions
+/game.php                 → Main game interface
+/process.php              → Process game decision (POST)
+/landslide_positive.php   → Landslide occurred page
+/landslide_negative.php   → No landslide page
+/end.php                  → Game completion
+/contact.php              → Contact form
+
+TROUBLESHOOTING
+===============
+
+Issue: "Python not found"
+Solution: Install Python from https://www.python.org/ and add to PATH
+
+Issue: "Port 5000 already in use"
+Solution: Change port in app.py line: app.run(port=5001)
+
+Issue: "Database connection failed"
+Solution: Check MySQL is running and credentials in config.py are correct
+
+Issue: "ImportError: No module named flask"
+Solution: Make sure virtual environment is activated and requirements installed
+
+NEXT STEPS
+==========
+
+1. Run the application:
+   - Windows: Double-click start.bat
+   - Mac/Linux: Run ./start.sh
+   - Or: python app.py
+
+2. Test the workflow:
+   - Start at home page
+   - Accept consent
+   - Fill demographic info
+   - Read instructions
+   - Play the game through completion
+
+3. Check the database:
+   - Game records are saved to the 'game' table
+   - Can query using any MySQL client
+
+4. For production:
+   - Set DEBUG=False in config.py
+   - Use Gunicorn or uWSGI
+   - Set strong SECRET_KEY
+   - Configure environment variables
+   - Set up SSL/HTTPS
+
+DEVELOPERS
+===========
+
+To extend this application:
+
+1. Add new route:
+   @app.route('/new-page')
+   def new_page():
+       return render_template('new_page.html')
+
+2. Create template:
+   templates/new_page.html with {% extends "base.html" %}
+
+3. Add model:
+   class NewTable(db.Model):
+       id = db.Column(db.Integer, primary_key=True)
+
+4. Run migrations:
+   with app.app_context():
+       db.create_all()
+
+SUPPORT
+=======
+
+For technical support on the Flask conversion:
+- Check README.md for detailed documentation
+- Review CONVERSION_GUIDE.md for technical details
+- Check Flask documentation: https://flask.palletsprojects.com/
+
+For research study questions:
+- Contact the research team listed in the original files
+
+STATUS: READY FOR DEPLOYMENT ✓
+=============================

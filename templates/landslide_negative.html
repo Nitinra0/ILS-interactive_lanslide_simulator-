@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-1">
+                <embed height="50" width="50" src="/static/23.png">
+            </div>
+            <div class="col-md-11">
+                <div class="navbar-header">
+                    <a class="navbar-brand">Interactive Landslide Simulator</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav><br><br><br>
+
+<div class="container-fluid">
+    <div class="jumbotron alert-success">
+        <h1 class="text-center">✓ Safe Month!</h1>
+        <h3 class="text-center">Month {{ day }}</h3>
+        
+        <div class="well">
+            <h4>Good News:</h4>
+            <p class="lead text-center">
+                No landslide occurred this month. Your investments in mitigation have paid off!
+            </p>
+
+            {% if event_image %}
+            <div class="text-center" style="margin-top: 20px;">
+                <img src="{{ url_for('static', filename=event_image) }}" class="img-responsive img-thumbnail" alt="Safe outcome image">
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="text-center">
+            <a href="/game.php" class="btn btn-primary btn-lg">Continue to Next Month</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,172 @@
+========================================
+FLASK CONVERSION - GETTING STARTED
+========================================
+
+Your PHP application has been completely converted to Python/Flask!
+
+Location: c:\xampp\htdocs\AnkushLinearbelvelent\landslide_simulator_flask\
+
+========================================
+STEP 1: INSTALL PYTHON (if needed)
+========================================
+
+If you don't have Python installed:
+1. Visit: https://www.python.org/downloads/
+2. Download Python 3.11+
+3. During installation, check "Add Python to PATH"
+
+To verify Python is installed:
+Open Command Prompt and type: python --version
+
+
+========================================
+STEP 2: NAVIGATE TO PROJECT FOLDER
+========================================
+
+Open Command Prompt and type:
+
+cd c:\xampp\htdocs\AnkushLinearbelvelent\landslide_simulator_flask
+
+
+========================================
+STEP 3: AUTOMATIC SETUP (RECOMMENDED)
+========================================
+
+Simply run:
+
+start.bat
+
+This will automatically:
+1. Create virtual environment
+2. Install all dependencies
+3. Initialize the database
+4. Start the Flask server
+
+Then open your browser to: http://localhost:5000
+
+
+========================================
+STEP 4: MANUAL SETUP (Alternative)
+========================================
+
+If automatic setup doesn't work:
+
+1. Create virtual environment:
+   python -m venv venv
+
+2. Activate virtual environment:
+   venv\Scripts\activate
+
+3. Install dependencies:
+   pip install -r requirements.txt
+
+4. Initialize database:
+   python init_db.py
+
+5. Run the application:
+   python app.py
+
+Then open your browser to: http://localhost:5000
+
+
+========================================
+STEP 5: TEST THE APPLICATION
+========================================
+
+1. Home page should appear
+2. Click "Start Game"
+3. Accept consent form
+4. Fill demographic info
+5. Read instructions
+6. Play through the game
+
+If you see errors:
+- Check that MySQL is running
+- Verify database name is "linearbenevelant"
+- Check database credentials in config.py
+
+
+========================================
+STOP THE SERVER
+========================================
+
+Press Ctrl+C in the terminal where Flask is running.
+
+
+========================================
+COMMON ISSUES & SOLUTIONS
+========================================
+
+Issue: "python is not recognized"
+→ Solution: Install Python and add to PATH, or use:
+  C:\Users\[YourUsername]\AppData\Local\Programs\Python\Python311\python.exe
+
+Issue: "Port 5000 is already in use"
+→ Solution: Edit app.py, change port:
+  app.run(port=5001)  # Use 5001 instead
+
+Issue: "No module named 'flask'"
+→ Solution: Activate virtual environment first:
+  venv\Scripts\activate
+
+Issue: "MySQL connection failed"
+→ Solution: Check config.py database settings:
+  SQLALCHEMY_DATABASE_URI = 'mysql+pymysql://root:password@localhost/linearbenevelant'
+
+Issue: "Database tables don't exist"
+→ Solution: Run:
+  python init_db.py
+
+
+========================================
+FILE REFERENCE
+========================================
+
+Main Files:
+- app.py              ← Main Flask application
+- models.py           ← Database models
+- config.py           ← Configuration
+- requirements.txt    ← Python packages
+
+Documentation:
+- README.md           ← Full setup guide
+- SUMMARY.md          ← Conversion summary
+- CONVERSION_GUIDE.md ← Technical details
+
+Startup Scripts:
+- start.bat           ← Windows automatic setup
+- start.sh            ← Mac/Linux automatic setup
+
+
+========================================
+URL ROUTES
+========================================
+
+Home:               http://localhost:5000/
+Consent:            http://localhost:5000/consent.php
+Demographics:       http://localhost:5000/demographic.php
+Instructions:       http://localhost:5000/instruction.php
+Game:               http://localhost:5000/game.php
+Contact:            http://localhost:5000/contact.php
+
+
+========================================
+NEXT STEPS
+========================================
+
+1. Run start.bat or follow manual setup
+2. Test the application thoroughly
+3. Review the game logic in app.py if needed
+4. For production, see README.md for deployment options
+
+
+========================================
+QUESTIONS?
+========================================
+
+1. Check README.md for comprehensive documentation
+2. Review CONVERSION_GUIDE.md for technical details
+3. Check Flask docs: https://flask.palletsprojects.com/
+
+
+Ready? Let's go! 🚀

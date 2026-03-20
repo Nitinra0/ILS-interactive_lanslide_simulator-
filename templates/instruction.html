@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-1">
+                <embed height="50" width="50" src="/static/23.png">
+            </div>
+            <div class="col-md-11">
+                <div class="navbar-header">
+                    <a href="/" class="navbar-brand">Interactive Landslide Simulator</a>
+                </div>
+                <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav">
+                        <li><a href="/">Home</a></li>
+                        <li class="active"><a href="/instruction.php">Instructions</a></li>
+                        <li><a href="/contact.php">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav><br><br><br>
+
+<div class="container">
+    <div class="jumbotron">
+        <h1 class="text-center">INSTRUCTIONS</h1>
+    </div>
+    
+    <div class="jumbotron">
+        <p class="text-justify">
+            <strong>Scenario:</strong> You are a resident of Mandi district of Himachal Pradesh, India, 
+            a township in the Himalayas. Landslides may get triggered in this area due to environmental factors. 
+            These landslides may cause fatalities, injuries, and property damage.
+        </p>
+        
+        <p class="text-justify">
+            <strong>Task:</strong> You will repeatedly make monthly investment decisions against landslides 
+            over several months. Every month, you earn EC 8760 (fictitious currency). You may use part or all of it 
+            for insurance or mitigation investments.
+        </p>
+        
+        <h4>Insurance Options:</h4>
+        <ul>
+            <li><strong>Life Insurance:</strong> Compensates you if there is a death due to a landslide</li>
+            <li><strong>Health Insurance:</strong> Compensates you if there is an injury due to a landslide</li>
+            <li><strong>Property Insurance:</strong> Compensates you if there is property damage due to a landslide</li>
+        </ul>
+        
+        <h4>Mitigation Option:</h4>
+        <p class="text-justify">
+            Alternatively, you can invest directly against landslides through mitigation activities 
+            (tree planting, retaining walls, etc.), which reduces the chance of landslides.
+        </p>
+        
+        <h4>Consequences:</h4>
+        <p class="text-justify">
+            Based on your decisions, you'll receive feedback on whether landslides occurred and whether 
+            there were fatalities, injuries, and/or property damage. Insurance and mitigation investments 
+            affect how much wealth you lose.
+        </p>
+        
+        <h4>Wealth Calculation:</h4>
+        <p class="text-justify">
+            <strong>Total Wealth = (Income not invested + Property wealth) - (Losses due to landslides)</strong>
+        </p>
+        <p class="text-justify">
+            Your initial property wealth is EC 50,00,000. Your goal is to <strong>maximize your total wealth</strong>.
+        </p>
+        
+        <h4>Compensation:</h4>
+        <p class="text-justify">
+            You will be paid INR 50 as base payment. The top 10 participants will be entered into a lucky draw 
+            with one winner receiving INR 500.
+        </p>
+        
+        <div class="text-center">
+            <a href="/game.php" class="btn btn-primary btn-lg">Start Game</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

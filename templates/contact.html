@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-1">
+                <embed height="50" width="50" src="/static/23.png">
+            </div>
+            <div class="col-md-11">
+                <div class="navbar-header">
+                    <a href="/" class="navbar-brand">Interactive Landslide Simulator</a>
+                </div>
+                <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav">
+                        <li><a href="/">Home</a></li>
+                        <li class="active"><a href="/contact.php">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav><br><br><br>
+
+<div class="container">
+    <div class="jumbotron">
+        <h1 class="text-center">Contact Us</h1>
+        <p class="text-center">
+            For questions or feedback about this study, please contact us:
+        </p>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="well">
+                <h3>Research Team</h3>
+                <p>
+                    <strong>Prof. Varun Dutt</strong><br>
+                    Indian Institute of Technology Mandi<br>
+                    Email: varun@iitmandi.ac.in
+                </p>
+                
+                <h3>For Technical Issues</h3>
+                <p>
+                    If you experience any technical issues with the game, please contact the development team.
+                </p>
+                
+                <h3>Feedback</h3>
+                <form method="POST" action="/contact.php">
+                    <div class="form-group">
+                        <label>Your Email:</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Subject:</label>
+                        <input type="text" name="subject" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Message:</label>
+                        <textarea name="message" class="form-control" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
